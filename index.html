@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JADFLIX | JAD Mughrabi</title>
+  <meta name="description" content="دليل احترافي للمسلسلات والأفلام العربية والتركية المدبلجة بهوية JAD Mughrabi.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">JM</span>
+      <span class="brand-text"><strong>JADFLIX</strong><span>by JAD Mughrabi</span></span>
+    </a>
+    <nav class="nav">
+      <button class="active" data-tab="all">الرئيسية</button>
+      <button data-tab="series">مسلسلات</button>
+      <button data-tab="movie">أفلام</button>
+    </nav>
+    <div class="header-actions">
+      <input id="searchInput" class="search" placeholder="ابحث عن مسلسل، فيلم، ممثل..." />
+    </div>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <div id="heroKicker" class="kicker"></div>
+      <h1 id="heroTitle"></h1>
+      <div id="heroMeta" class="meta"></div>
+      <p id="heroSummary" class="summary"></p>
+      <div class="cta-row">
+        <a id="heroWatch" class="btn primary" target="_blank" rel="noopener">▶ مشاهدة الآن</a>
+        <button id="heroMore" class="btn secondary">ⓘ المزيد من المعلومات</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="section">
+      <div class="section-head"><h2>الأكثر مشاهدة الآن</h2></div>
+      <div id="topSeries" class="rail"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>الأفلام المميزة</h2></div>
+      <div id="topMovies" class="rail"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>الأعلى تقييمًا</h2></div>
+      <div id="highRated" class="rail"></div>
+    </section>
+
+    <section id="browse" class="section">
+      <div class="section-head">
+        <h2>استكشف المكتبة</h2>
+        <span id="count" class="pill"></span>
+      </div>
+
+      <div class="filters">
+        <input id="inlineSearch" class="hidden" />
+        <select id="countryFilter"></select>
+        <select id="genreFilter"></select>
+        <select id="ratingFilter">
+          <option value="0">كل التقييمات</option>
+          <option value="9">⭐ 9 فأعلى</option>
+          <option value="8">⭐ 8 فأعلى</option>
+          <option value="7">⭐ 7 فأعلى</option>
+        </select>
+        <select id="yearFilter">
+          <option value="2000">من 2000 حتى اليوم</option>
+          <option value="2010">من 2010</option>
+          <option value="2015">من 2015</option>
+          <option value="2020">من 2020</option>
+        </select>
+      </div>
+
+      <div id="grid" class="rail"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>جدول سريع</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>العمل</th><th>السنة</th><th>الصنف</th><th>الدولة</th><th>النوع</th><th>التقييم</th><th>المواسم</th><th>المدة</th><th>الأبطال</th><th>رابط</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><h2>JADFLIX Brand Guide</h2></div>
+      <div class="identity">
+        <div class="identity-card"><b>Primary</b><br>#050505 / Black Cinema</div>
+        <div class="identity-card"><b>Accent</b><br>#E50914 / Streaming Red</div>
+        <div class="identity-card"><b>Rating</b><br>#F5C84C / Premium Gold</div>
+        <div class="identity-card"><b>Typography</b><br>Tahoma / Arabic UI fallback</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" onclick="if(event.target.id==='modal') closeModal()">
+    <button class="close" onclick="closeModal()">×</button>
+    <article class="modal-card">
+      <div class="modal-hero">
+        <div>
+          <h3 id="modalTitle"></h3>
+          <p id="modalEn" class="kicker" dir="ltr"></p>
+          <div id="modalMeta" class="meta"></div>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p id="modalSummary" class="summary"></p>
+        <p><b>الأبطال:</b> <span id="modalCast"></span></p>
+        <p><b>النوع:</b> <span id="modalGenres"></span></p>
+        <div class="cta-row">
+          <a id="modalWatch" class="btn red" target="_blank" rel="noopener">مشاهدة الآن</a>
+          <a id="modalTrailer" class="btn secondary" target="_blank" rel="noopener">مشاهدة التريلر</a>
+          <a id="modalSearch" class="btn secondary" target="_blank" rel="noopener">بحث عن منصة العرض</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <div><b>JADFLIX</b> — curated by JAD Mughrabi</div>
+    <div>روابط المشاهدة توجه إلى منصات/أدلة بث قانونية فقط.</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
